@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sligo Retreat — 92 Caltragh Heights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#FFB627;--sun-d:#F2A007;--coral:#FF6B5B;--sea:#1AA6B7;--sea-d:#0E7C8C;
+  --leaf:#3CAA6E;--cream:#FFFBF2;--paper:#FFF6E4;--ink:#222018;--mist:#7A7264;
+  --rule:rgba(34,32,24,.1);--white:#FFFFFF;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--sun);border-radius:4px}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.4rem 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .4s,box-shadow .4s,padding .4s}
+#nav.scrolled{background:rgba(255,251,242,.95);backdrop-filter:blur(14px);box-shadow:0 2px 24px rgba(0,0,0,.06);padding:.9rem 5vw}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;font-style:italic;color:var(--white);transition:color .4s}
+#nav.scrolled .nav-logo{color:var(--coral)}
+.nav-links{display:flex;gap:.2rem;list-style:none}
+.nav-links a{font-size:.72rem;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.85);padding:.5rem .9rem;border-radius:30px;transition:all .25s}
+#nav.scrolled .nav-links a{color:var(--ink)}
+.nav-links a:hover{background:var(--sun);color:var(--ink)!important}
+.nav-ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
+.nav-ham span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--white);transition:background .3s}
+#nav.scrolled .nav-ham span{background:var(--ink)}
+.mob-overlay{display:none;position:fixed;inset:0;z-index:490;background:var(--coral);flex-direction:column;align-items:center;justify-content:center}
+.mob-overlay.open{display:flex}
+.mob-overlay a{font-family:'Fraunces',serif;font-size:2rem;font-weight:600;font-style:italic;color:var(--white);padding:1rem 3rem;width:100%;text-align:center;transition:color .3s}
+.mob-overlay a:hover{color:var(--sun)}
+.mob-close{position:absolute;top:1.8rem;right:5vw;background:none;border:none;color:rgba(255,255,255,.6);font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;padding:8rem 5vw 4rem}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(165deg,#FFD166 0%,#FF9F6B 28%,#FF6B5B 55%,#3A8FA8 82%,#1AA6B7 100%)}
+.hero-sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFF4D6 0%,#FFD166 55%,transparent 100%);filter:blur(2px)}
+.hero-wave{position:absolute;bottom:0;left:0;width:100%;z-index:1}
+.cloud{position:absolute;background:rgba(255,255,255,.55);border-radius:100px;filter:blur(1px)}
+.bird{position:absolute;font-size:1.1rem;opacity:.7;animation:birdFly linear infinite}
+@keyframes birdFly{0%{transform:translateX(-10vw)}100%{transform:translateX(110vw)}}
+.hero-content{position:relative;z-index:5}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.92);color:var(--coral);font-weight:700;font-size:.72rem;letter-spacing:.05em;padding:.5rem 1.2rem;border-radius:40px;margin-bottom:1.6rem;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(3rem,9vw,7.5rem);font-weight:600;line-height:.95;color:var(--white);text-shadow:0 4px 30px rgba(0,0,0,.12)}
+.hero-h1 em{font-style:italic;font-weight:500;display:block;color:#FFF4D6}
+.hero-addr{margin-top:1.6rem;font-size:.95rem;font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.92)}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
+.btn-primary{font-size:.78rem;font-weight:700;letter-spacing:.02em;background:var(--ink);color:var(--white);padding:1rem 2.1rem;border:none;border-radius:50px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.btn-outline{font-size:.78rem;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.18);color:var(--white);padding:1rem 2.1rem;border:2px solid rgba(255,255,255,.6);border-radius:50px;cursor:pointer;transition:all .25s;display:inline-block}
+.btn-outline:hover{background:var(--white);color:var(--coral)}
+.hero-scroll{position:relative;z-index:5;margin-top:3rem;font-size:1.4rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* INTRO STRIP */
+.intro-strip{background:var(--sea-d);padding:2.6rem 5vw;display:flex;align-items:center;justify-content:center;gap:2.4rem;flex-wrap:wrap}
+.is-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center}
+.is-num{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:600;color:var(--sun);line-height:1}
+.is-label{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.is-sep{width:1px;height:34px;background:rgba(255,255,255,.18)}
+
+/* SECTION BASE */
+.section{padding:6rem 5vw}
+.container{max-width:1160px;margin:0 auto}
+.s-cream{background:var(--cream)}
+.s-paper{background:var(--paper)}
+.s-sea{background:var(--sea);color:var(--white)}
+.s-coral{background:var(--coral);color:var(--white)}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);padding:.4rem 1rem;border-radius:30px;margin-bottom:1.2rem}
+.s-sea .sec-eyebrow,.s-coral .sec-eyebrow{background:rgba(255,255,255,.95)}
+.sec-h2{font-family:'Fraunces',serif;font-size:clamp(2.1rem,4.6vw,3.7rem);font-weight:600;line-height:1.02;margin-bottom:1.4rem}
+.sec-h2 em{font-style:italic;font-weight:500;color:var(--coral)}
+.s-sea .sec-h2 em,.s-coral .sec-h2 em{color:var(--sun)}
+.sec-body{font-size:1rem;line-height:1.85;color:var(--mist);max-width:540px}
+.s-sea .sec-body,.s-coral .sec-body{color:rgba(255,255,255,.85)}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center}
+
+/* SCENE */
+.scene-frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.15)}
+.scene-frame svg{width:100%;height:100%;display:block}
+
+/* WIFI */
+.wifi-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.6rem}
+.wifi-card{background:var(--white);border-radius:22px;padding:2.1rem;box-shadow:0 8px 30px rgba(0,0,0,.06);border:2px solid transparent;transition:border-color .3s,transform .25s}
+.wifi-card:hover{border-color:var(--sun);transform:translateY(-3px)}
+.wc-label{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sea-d);display:block;margin-bottom:.5rem}
+.wc-name{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;color:var(--ink);margin-bottom:1rem}
+.wc-pass-row{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.wc-pass{font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.06em;color:var(--coral);background:#FFEFE9;border-radius:10px;padding:.5rem .9rem}
+.wc-copy{font-size:.65rem;font-weight:700;color:var(--white);background:var(--sea);border:none;border-radius:30px;padding:.5rem 1.1rem;cursor:pointer;transition:transform .2s}
+.wc-copy:hover{transform:scale(1.05)}
+
+/* INFO CARDS */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.info-card{background:var(--white);border-radius:24px;padding:2.1rem;box-shadow:0 8px 26px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s}
+.info-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+.ic-glyph{font-size:1.9rem;margin-bottom:1rem;display:block}
+.ic-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:var(--ink);margin-bottom:.6rem}
+.ic-body{font-size:.86rem;line-height:1.78;color:var(--mist)}
+.ic-note{margin-top:.9rem;padding:.6rem .9rem;background:var(--paper);border-radius:10px;font-size:.74rem;font-weight:600;color:var(--ink);line-height:1.5}
+
+/* VIDEO BOX */
+.video-box{margin-top:2.4rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:var(--ink);border-radius:24px;padding:2.1rem 2.4rem}
+.vb-left strong{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;color:var(--white);display:block;margin-bottom:.3rem}
+.vb-left p{font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* EXPLORE */
+.explore-cat{margin-bottom:2.6rem}
+.explore-cat-heading{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;font-style:italic;color:var(--white);display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.exp-card{background:rgba(255,255,255,.12);border-radius:18px;padding:1.6rem 1.5rem;transition:background .3s,transform .25s}
+.exp-card:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.exp-type{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun);margin-bottom:.5rem}
+.exp-name{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:.5rem;line-height:1.2}
+.exp-desc{font-size:.82rem;line-height:1.65;color:rgba(255,255,255,.7)}
+
+/* STEPS */
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.8rem}
+.step{background:var(--white);border-radius:22px;padding:2rem 1.7rem;box-shadow:0 6px 22px rgba(0,0,0,.05);transition:transform .25s}
+.step:hover{transform:translateY(-5px)}
+.step-n{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;font-style:italic;color:var(--sun);line-height:1;margin-bottom:.8rem;display:block}
+.step-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:.6rem}
+.step-desc{font-size:.84rem;line-height:1.7;color:var(--mist)}
+
+/* RULES */
+.rule-list{margin-top:2.6rem;display:flex;flex-direction:column;gap:.8rem}
+.rule{display:flex;gap:1rem;align-items:flex-start;background:var(--white);border-radius:16px;padding:1.1rem 1.3rem;box-shadow:0 4px 16px rgba(0,0,0,.04);transition:transform .2s}
+.rule:hover{transform:translateX(4px)}
+.rule-emoji{font-size:1.3rem;flex-shrink:0}
+.rule-title{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.rule-desc{font-size:.83rem;line-height:1.65;color:var(--mist)}
+
+/* RESTAURANTS */
+.rest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;margin-top:2.8rem}
+.rest-card{background:var(--white);border-radius:22px;padding:1.9rem;box-shadow:0 8px 26px rgba(0,0,0,.05);transition:transform .25s,box-shadow .25s}
+.rest-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+.rest-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;gap:.7rem}
+.rest-name{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.2}
+.rest-stars{font-size:.78rem;color:var(--sun-d);white-space:nowrap}
+.rest-loc{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sea-d);margin-bottom:.7rem}
+.rest-desc{font-size:.83rem;line-height:1.75;color:var(--mist)}
+.rest-tag{display:inline-block;margin-top:.8rem;font-size:.7rem;font-weight:700;color:var(--coral);background:#FFEFE9;padding:.3rem .8rem;border-radius:30px}
+
+/* SHOPS */
+.shop-table{margin-top:2.8rem;display:flex;flex-direction:column;gap:.8rem}
+.shop-row{display:grid;grid-template-columns:1.3fr 1fr 1.7fr;gap:1rem;background:rgba(255,255,255,.1);border-radius:18px;padding:1.2rem 1.5rem;align-items:center;transition:background .3s}
+.shop-row:hover{background:rgba(255,255,255,.18)}
+.shop-row.head{background:transparent;padding:0 1.5rem}
+.shop-row.head .shop-cell{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.shop-name{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;color:var(--white)}
+.shop-loc{color:rgba(255,255,255,.6);font-size:.85rem}
+.shop-best{color:rgba(255,255,255,.85);line-height:1.6;font-size:.85rem}
+.shop-best strong{color:var(--sun)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2.8rem}
+.c-card{background:var(--white);border-radius:22px;padding:2.1rem;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.05);transition:transform .25s}
+.c-card:hover{transform:translateY(-4px)}
+.c-glyph{font-size:1.7rem;margin-bottom:.7rem;display:block}
+.c-lbl{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sea-d);display:block;margin-bottom:.5rem}
+.c-val{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;color:var(--ink);transition:color .3s}
+.c-val:hover{color:var(--coral)}
+.lang-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.lang-pill{font-size:.72rem;font-weight:700;border-radius:30px;padding:.5rem 1.1rem;background:var(--white);color:var(--ink);transition:transform .2s}
+.lang-pill:hover{transform:scale(1.06);background:var(--sun)}
+
+/* SOCIAL */
+.social-strip{background:linear-gradient(135deg,var(--coral),var(--sun));padding:5.5rem 5vw;text-align:center;position:relative;overflow:hidden}
+.ss-h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:600;font-style:italic;color:var(--white);margin-bottom:1rem;line-height:1.1}
+.ss-body{font-size:.95rem;color:rgba(255,255,255,.9);max-width:440px;margin:0 auto 2.2rem;line-height:1.8;font-weight:600}
+.ss-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.ss-btn{font-size:.78rem;font-weight:700;background:var(--white);color:var(--coral);padding:.85rem 2rem;border-radius:50px;transition:transform .2s}
+.ss-btn:hover{transform:translateY(-3px) scale(1.04)}
+.ss-handle{margin-top:1.6rem;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,.85)}
+
+/* FOOTER */
+#footer{background:var(--ink)}
+.foot-address{text-align:center;padding:4.2rem 5vw 3.2rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot-wordmark{font-family:'Fraunces',serif;font-size:clamp(1.8rem,6vw,4rem);font-weight:600;font-style:italic;color:var(--sun);display:block;margin-bottom:1.6rem}
+.foot-addr-line{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.6);line-height:2}
+.foot-phones{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.foot-phone{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:rgba(255,255,255,.8);transition:color .3s}
+.foot-phone:hover{color:var(--sun)}
+.foot-airbnb{display:inline-flex;align-items:center;gap:.9rem;background:rgba(255,56,92,.12);border-radius:18px;padding:.9rem 1.9rem;margin-top:2.2rem;transition:background .3s}
+.foot-airbnb:hover{background:rgba(255,56,92,.22)}
+.airbnb-icon{font-size:1.4rem}
+.airbnb-pre{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);display:block}
+.airbnb-name{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;color:#FF385C}
+.sponsors-wrap{padding:3rem 5vw;border-bottom:1px solid rgba(255,255,255,.08)}
+.sp-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:center;margin-bottom:2.2rem}
+.sp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem}
+.sp-card{background:rgba(255,255,255,.05);border-radius:16px;padding:1.7rem 1rem;text-align:center;transition:background .3s,transform .25s}
+.sp-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.sp-glyph{font-size:1.6rem;margin-bottom:.6rem;display:block}
+.sp-name{font-family:'Fraunces',serif;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:.2rem}
+.sp-tag{font-size:.62rem;color:rgba(255,255,255,.4);line-height:1.5}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 5vw;flex-wrap:wrap;gap:1rem}
+.fb-logo{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;font-style:italic;color:var(--sun)}
+.fb-links{display:flex;gap:1.3rem;flex-wrap:wrap}
+.fb-links a{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.4);transition:color .3s}
+.fb-links a:hover{color:var(--sun)}
+.fb-copy{font-size:.6rem;color:rgba(255,255,255,.25)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.r.in{opacity:1;transform:none}
+.r-l{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.r-l.in{opacity:1;transform:none}
+.r-r{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease}
+.r-r.in{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.07s}[data-d="2"]{transition-delay:.14s}[data-d="3"]{transition-delay:.21s}
+[data-d="4"]{transition-delay:.28s}[data-d="5"]{transition-delay:.35s}[data-d="6"]{transition-delay:.42s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}.nav-ham{display:flex}
+  .two-col{grid-template-columns:1fr;gap:3rem}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .steps-row{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .wifi-pair{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:repeat(3,1fr)}
+  .rest-grid{grid-template-columns:1fr}
+  .shop-row{grid-template-columns:1fr;gap:.3rem;text-align:left}
+  .shop-row.head{display:none}
+  .foot-bottom{flex-direction:column;text-align:center;align-items:center}
+  .fb-links{justify-content:center}
+  .foot-phones{flex-direction:column;align-items:center;gap:.6rem}
+  .intro-strip{gap:1.2rem}.is-sep{display:none}
+}
+@media(max-width:540px){
+  .info-grid{grid-template-columns:1fr}
+  .steps-row{grid-template-columns:1fr}
+  .sp-grid{grid-template-columns:repeat(2,1fr)}
+  .explore-grid{grid-template-columns:1fr}
+  .section{padding:4rem 5vw}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">The Sligo Retreat</a>
+  <ul class="nav-links">
+    <li><a href="#house">The House</a></li>
+    <li><a href="#access">Getting In</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#dine">Dining</a></li>
+    <li><a href="#shop">Shopping</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-overlay" id="mob">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="#house" onclick="closeMob()">The House</a>
+  <a href="#access" onclick="closeMob()">Getting In</a>
+  <a href="#explore" onclick="closeMob()">Explore Sligo</a>
+  <a href="#dine" onclick="closeMob()">Dining</a>
+  <a href="#shop" onclick="closeMob()">Shopping</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-sun" style="width:280px;height:280px;top:6%;right:10%"></div>
+  <div class="cloud" style="width:140px;height:46px;top:18%;left:8%"></div>
+  <div class="cloud" style="width:100px;height:36px;top:28%;left:18%"></div>
+  <div class="cloud" style="width:160px;height:50px;top:14%;left:65%"></div>
+  <span class="bird" style="top:22%;animation-duration:18s">🕊️</span>
+  <span class="bird" style="top:30%;animation-duration:24s;animation-delay:6s">🕊️</span>
+  <svg class="hero-wave" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,120 C240,60 480,160 720,100 C960,40 1200,140 1440,90 L1440,200 L0,200 Z" fill="#FFFBF2"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">☘️ Welcome to Sligo!</div>
+    <h1 class="hero-h1">The Sligo<br><em>Retreat</em></h1>
+    <p class="hero-addr">92 Caltragh Heights · Your Sunny Home in Sligo</p>
+    <div class="hero-actions">
+      <a href="#house" class="btn-primary">The House Guide</a>
+      <a href="#explore" class="btn-outline">Explore Sligo</a>
+    </div>
+  </div>
+  <div class="hero-scroll">👇</div>
+</section>
+
+<div class="intro-strip">
+  <div class="is-item"><span class="is-num">WiFi</span><span class="is-label">Ready to Go</span></div><div class="is-sep"></div>
+  <div class="is-item"><span class="is-num">6</span><span class="is-label">Languages</span></div><div class="is-sep"></div>
+  <div class="is-item"><span class="is-num">15+</span><span class="is-label">Nearby Experiences</span></div><div class="is-sep"></div>
+  <div class="is-item"><span class="is-num">12</span><span class="is-label">Restaurants Listed</span></div>
+</div>
+
+<!-- THE HOUSE -->
+<section class="section s-cream" id="house">
+  <div class="container">
+    <div class="two-col">
+      <div class="r-l">
+        <div class="sec-eyebrow">🏡 The Residence</div>
+        <h2 class="sec-h2">Everything you<br>need to know</h2>
+        <p class="sec-body">The house is fully set up and ready for you to enjoy. Here's your complete guide — WiFi, heating, the garden, and everything in between.</p>
+      </div>
+      <div class="r-r">
+        <div class="scene-frame">
+          <svg viewBox="0 0 480 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD166"/><stop offset="55%" stop-color="#FF9F6B"/><stop offset="100%" stop-color="#FF6B5B"/></linearGradient>
+              <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3CAA6E"/><stop offset="100%" stop-color="#1E7A4C"/></linearGradient>
+            </defs>
+            <rect width="480" height="600" fill="url(#sk)"/>
+            <circle cx="370" cy="110" r="55" fill="#FFF4D6" opacity=".9"/>
+            <ellipse cx="120" cy="90" rx="60" ry="20" fill="#fff" opacity=".7"/>
+            <ellipse cx="160" cy="80" rx="40" ry="16" fill="#fff" opacity=".7"/>
+            <path d="M0 360 L40 300 L100 280 L170 274 L340 270 L390 278 L430 295 L470 320 L480 340 L480 480 L0 480Z" fill="url(#hi)"/>
+            <path d="M0 480 L0 420 L120 398 L280 388 L420 400 L480 412 L480 480Z" fill="#176B40"/>
+            <rect x="180" y="400" width="120" height="68" rx="4" fill="#FFFBF2"/>
+            <polygon points="172,402 240,365 308,402" fill="#FF6B5B"/>
+            <rect x="205" y="416" width="18" height="16" rx="3" fill="#FFD166"/>
+            <rect x="228" y="416" width="18" height="16" rx="3" fill="#FFD166" opacity=".7"/>
+            <rect x="260" y="416" width="18" height="16" rx="3" fill="#FFD166" opacity=".85"/>
+            <rect x="223" y="432" width="24" height="36" rx="3" fill="#1AA6B7"/>
+            <rect x="0" y="468" width="480" height="132" fill="#1AA6B7"/>
+            <path d="M20 488 Q60 478 100 488 T180 488 T260 488 T340 488 T420 488" stroke="rgba(255,255,255,.3)" stroke-width="2" fill="none"/>
+            <path d="M20 510 Q60 500 100 510 T180 510 T260 510 T340 510 T420 510" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>
+            <circle cx="60" cy="540" r="8" fill="#FFD166"/>
+            <text x="240" y="578" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="600" fill="rgba(255,255,255,.9)" font-style="italic">92 Caltragh Heights, Sligo</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="r" style="margin-top:3.4rem">
+      <div class="sec-eyebrow">📶 WiFi</div>
+      <p style="font-size:.9rem;color:var(--mist)">Two networks, one password. Easy!</p>
+    </div>
+    <div class="wifi-pair r">
+      <div class="wifi-card">
+        <span class="wc-label">Main Network · Ground Floor</span>
+        <div class="wc-name">eir97665757</div>
+        <div class="wc-pass-row"><span class="wc-pass">grRKACPmgK</span><button class="wc-copy" onclick="cp('grRKACPmgK','cpa')">Copy <span id="cpa"></span></button></div>
+      </div>
+      <div class="wifi-card">
+        <span class="wc-label">Extended Network · Upstairs</span>
+        <div class="wc-name">eir97665757_EXT</div>
+        <div class="wc-pass-row"><span class="wc-pass">grRKACPmgK</span><button class="wc-copy" onclick="cp('grRKACPmgK','cpb')">Copy <span id="cpb"></span></button></div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card r" data-d="1">
+        <span class="ic-glyph">🔥</span>
+        <div class="ic-title">Heating</div>
+        <div class="ic-body">Wall switch near the coats — set to <strong>CONSTANT</strong> to turn on. The fireplace also heats the radiators and supplies hot water via solar panels.</div>
+        <div class="ic-note">Please turn off when heading out. Full video guide below!</div>
+      </div>
+      <div class="info-card r" data-d="2">
+        <span class="ic-glyph">♨️</span>
+        <div class="ic-title">Hot Water</div>
+        <div class="ic-body">Supplied by the fireplace and solar panels together — works a treat once it's going. Check the video guide if you need a hand getting started.</div>
+      </div>
+      <div class="info-card r" data-d="3">
+        <span class="ic-glyph">⚽</span>
+        <div class="ic-title">Outdoor Fun</div>
+        <div class="ic-body">A basketball court and a football in the back garden! All gear is in the outdoor container. Court lights are available for evening — please switch off after.</div>
+      </div>
+      <div class="info-card r" data-d="4">
+        <span class="ic-glyph">🪑</span>
+        <div class="ic-title">Shed Porch</div>
+        <div class="ic-body">Table and chairs on the shed porch — wonderful for morning coffee or evening drinks. The porch light button is on the shelves beside the back garden door.</div>
+      </div>
+      <div class="info-card r" data-d="5">
+        <span class="ic-glyph">📖</span>
+        <div class="ic-title">Guest Memory Book</div>
+        <div class="ic-body">A handwritten journal sits on the table. Leave a note — where you're from, your favourite moment, a hidden gem. Future guests cherish reading these.</div>
+      </div>
+      <div class="info-card r" data-d="6">
+        <span class="ic-glyph">🔒</span>
+        <div class="ic-title">Sheds</div>
+        <div class="ic-body">All sheds remain closed throughout your stay. Equipment for outdoor activities is kept in the outdoor container instead.</div>
+      </div>
+    </div>
+
+    <div class="video-box r">
+      <div class="vb-left">
+        <strong>🎬 Video guides for the house</strong>
+        <p>Step-by-step videos covering heating, hot water and the essentials — everything you need is right here.</p>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1puCMTaW-IABgpZTt8w70DlqWIeo80uH1?usp=sharing" target="_blank" class="btn-primary" style="background:var(--sun);color:var(--ink)">Watch Videos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="section s-paper" id="access">
+  <div class="container">
+    <div class="r">
+      <div class="sec-eyebrow">🔑 Arrival</div>
+      <h2 class="sec-h2">Getting in — four<br>easy steps</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step r" data-d="1"><span class="step-n">1</span><div class="step-title">🚪 The Garden Gate</div><div class="step-desc">Push the lock upward — it releases and swings open. Walk right in.</div></div>
+      <div class="step r" data-d="2"><span class="step-n">2</span><div class="step-title">🔒 Key Lock Box</div><div class="step-desc">White and grey wall on your left inside. The key lock box is mounted there.</div></div>
+      <div class="step r" data-d="3"><span class="step-n">3</span><div class="step-title">📱 Your Code</div><div class="step-desc">A one-time code is sent to your phone exactly 1 hour before check-in.</div></div>
+      <div class="step r" data-d="4"><span class="step-n">4</span><div class="step-title">🎉 You're In!</div><div class="step-desc">The house is all yours — settle in and enjoy your stay in Sligo!</div></div>
+    </div>
+
+    <div style="margin-top:4.2rem" class="r">
+      <div class="sec-eyebrow">📋 Guidelines</div>
+      <h2 class="sec-h2">A few simple<br>asks</h2>
+    </div>
+    <div class="rule-list">
+      <div class="rule r" data-d="1"><span class="rule-emoji">❤️</span><div><div class="rule-title">Treat the house with care</div><div class="rule-desc">This is our home — we'd be grateful if you treated it as your own.</div></div></div>
+      <div class="rule r" data-d="2"><span class="rule-emoji">💡</span><div><div class="rule-title">Switch off lights and heating when heading out</div><div class="rule-desc">Saves energy and is very much appreciated.</div></div></div>
+      <div class="rule r" data-d="3"><span class="rule-emoji">🔌</span><div><div class="rule-title">Don't unplug the smart devices</div><div class="rule-desc">Alexa and the smart lights need to stay plugged in to function.</div></div></div>
+      <div class="rule r" data-d="4"><span class="rule-emoji">🔐</span><div><div class="rule-title">Lock up when you leave</div><div class="rule-desc">Doors and windows locked whenever you head out.</div></div></div>
+      <div class="rule r" data-d="5"><span class="rule-emoji">📖</span><div><div class="rule-title">Everything you need is in this guide</div><div class="rule-desc">From WiFi to waterfalls — have a read through and you'll be all set for your stay.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="section s-sea" id="explore">
+  <div class="container">
+    <div class="two-col">
+      <div class="r-l">
+        <div class="sec-eyebrow">🗺️ Sligo Territory</div>
+        <h2 class="sec-h2">Everything on<br>your doorstep</h2>
+        <p class="sec-body">Sligo is one of Ireland's best-kept secrets. Mountains, waterfalls, ancient stones and wild Atlantic coast — all within 30 minutes of the house.</p>
+      </div>
+      <div class="r-r" style="font-family:'Fraunces',serif;font-size:.95rem;font-style:italic;color:rgba(255,255,255,.65);line-height:2;padding-top:1.2rem">
+        Knocknarea &nbsp;·&nbsp; Benbulben &nbsp;·&nbsp; Strandhill<br>
+        Glencar Waterfall &nbsp;·&nbsp; Mullaghmore<br>
+        Lough Gill &nbsp;·&nbsp; Aughris Head<br>
+        Carrowmore &nbsp;·&nbsp; Rosses Point<br>
+        Sligo Abbey &nbsp;·&nbsp; Lissadell House<br>
+        Streedagh Beach &nbsp;·&nbsp; Gleniff Horseshoe
+      </div>
+    </div>
+
+    <div class="explore-cat r" style="margin-top:3.4rem">
+      <div class="explore-cat-heading">🏔️ Mountains & Forests</div>
+      <div class="explore-grid">
+        <div class="exp-card" data-d="1"><div class="exp-type">Iconic Hike</div><div class="exp-name">Knocknarea — Queen Maeve's Trail</div><div class="exp-desc">Panoramic coastal views. An ancient queen's cairn. One of the best hikes in all of Ireland.</div></div>
+        <div class="exp-card" data-d="2"><div class="exp-type">Forest Walk</div><div class="exp-name">Benbulben Forest Walk</div><div class="exp-desc">Gentle trails beneath Sligo's famous flat-topped mountain. Magical on a misty morning.</div></div>
+        <div class="exp-card" data-d="3"><div class="exp-type">Lake & Woodland</div><div class="exp-name">Hazelwood — Lough Gill</div><div class="exp-desc">Beautiful family walks along the lake that inspired Yeats. Peaceful and close to town.</div></div>
+        <div class="exp-card" data-d="4"><div class="exp-type">Hidden Valley</div><div class="exp-name">Gleniff Horseshoe</div><div class="exp-desc">A secret valley completely ringed by mountains. Feels like discovering something nobody else knows.</div></div>
+      </div>
+    </div>
+
+    <div class="explore-cat r">
+      <div class="explore-cat-heading">💦 Waterfalls</div>
+      <div class="explore-grid">
+        <div class="exp-card"><div class="exp-type">Easy Walk</div><div class="exp-name">Glencar Waterfall</div><div class="exp-desc">Short and stunning. Great for all ages.</div></div>
+        <div class="exp-card"><div class="exp-type">Seasonal Spectacle</div><div class="exp-name">Devil's Chimney</div><div class="exp-desc">Ireland's tallest waterfall — only flows after heavy rain. Worth timing your visit around it.</div></div>
+      </div>
+    </div>
+
+    <div class="explore-cat r">
+      <div class="explore-cat-heading">🏖️ Beaches & Coast</div>
+      <div class="explore-grid">
+        <div class="exp-card"><div class="exp-type">Surf Beach</div><div class="exp-name">Strandhill</div><div class="exp-desc">Wild and windswept. Brilliant for surfing or golden-hour dune walks.</div></div>
+        <div class="exp-card"><div class="exp-type">Calm & Family</div><div class="exp-name">Rosses Point</div><div class="exp-desc">Calmer water, gorgeous coastal walk, views of Benbulben from the shore.</div></div>
+        <div class="exp-card"><div class="exp-type">Atlantic Drama</div><div class="exp-name">Mullaghmore Head</div><div class="exp-desc">Dramatic cliffs and crashing waves. One of the most spectacular spots in Ireland.</div></div>
+        <div class="exp-card"><div class="exp-type">Hidden Gem</div><div class="exp-name">Aughris Head Loop</div><div class="exp-desc">Sligo's best-kept coastal secret. Almost no crowds.</div></div>
+        <div class="exp-card"><div class="exp-type">Historic Shipwreck</div><div class="exp-name">Streedagh Beach</div><div class="exp-desc">A vast, wild beach with Spanish Armada wreck history and dramatic dune walks.</div></div>
+      </div>
+    </div>
+
+    <div class="explore-cat r">
+      <div class="explore-cat-heading">🏛️ History & Culture</div>
+      <div class="explore-grid">
+        <div class="exp-card"><div class="exp-type">5,000 Years Old</div><div class="exp-name">Carrowmore Megalithic Cemetery</div><div class="exp-desc">One of Ireland's largest ancient tomb complexes. Quietly extraordinary.</div></div>
+        <div class="exp-card"><div class="exp-type">Town Centre</div><div class="exp-name">Sligo Abbey</div><div class="exp-desc">A beautiful 13th-century ruin right in the heart of Sligo town.</div></div>
+        <div class="exp-card"><div class="exp-type">Stately Home</div><div class="exp-name">Lissadell House & Gardens</div><div class="exp-desc">Georgian country house and gardens with deep ties to the Gore-Booth family and Irish history.</div></div>
+        <div class="exp-card"><div class="exp-type">Literary Pilgrimage</div><div class="exp-name">Yeats' Grave, Drumcliffe</div><div class="exp-desc">The final resting place of W.B. Yeats, beneath Benbulben — exactly where he wished to be.</div></div>
+        <div class="exp-card"><div class="exp-type">Local Culture</div><div class="exp-name">Sligo Farmers Market</div><div class="exp-desc">Saturday mornings in town — local cheese, baked goods, crafts and a proper sense of community.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section class="section s-cream" id="dine">
+  <div class="container">
+    <div class="r">
+      <div class="sec-eyebrow">🍽️ Dining</div>
+      <h2 class="sec-h2">Where to eat —<br>the best in town</h2>
+      <p class="sec-body">A selection of Sligo's most highly rated restaurants, based on consistent praise across reviews. From fine dining to the best burger in town.</p>
+    </div>
+    <div class="rest-grid">
+      <div class="rest-card r" data-d="1">
+        <div class="rest-top"><span class="rest-name">Eala Bhán</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Rockwood Parade, Sligo Town</div>
+        <div class="rest-desc">Fine dining with exquisite seafood and steak in a charming riverside setting. Consistently rated among the very best in Sligo.</div>
+        <span class="rest-tag">Special Occasion</span>
+      </div>
+      <div class="rest-card r" data-d="2">
+        <div class="rest-top"><span class="rest-name">Coach Lane at Donaghy's</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Lord Edward Street, Sligo Town</div>
+        <div class="rest-desc">A Sligo institution since the mid-1990s. Dry-aged Irish Angus steak, a tomahawk for two, and an extensive wine list with an on-site sommelier.</div>
+        <span class="rest-tag">Steak & Seafood</span>
+      </div>
+      <div class="rest-card r" data-d="3">
+        <div class="rest-top"><span class="rest-name">Hooked</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Garavogue River, Sligo Town</div>
+        <div class="rest-desc">Seasonal Irish produce with a menu that changes regularly. Brunch here is a genuine highlight, especially at weekends.</div>
+        <span class="rest-tag">Brunch & Seafood</span>
+      </div>
+      <div class="rest-card r" data-d="4">
+        <div class="rest-top"><span class="rest-name">Flipside</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Rockwood Parade, Sligo Town</div>
+        <div class="rest-desc">The best burger in Sligo, hands down. Locally sourced beef, proper fries, and "The Dictator" fried chicken burger is a signature dish.</div>
+        <span class="rest-tag">Casual & Burgers</span>
+      </div>
+      <div class="rest-card r" data-d="5">
+        <div class="rest-top"><span class="rest-name">Bistro Bianconi</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Sligo Town</div>
+        <div class="rest-desc">A little piece of Italy in Sligo. Properly authentic pasta and pizza, generous portions, and a warm atmosphere.</div>
+        <span class="rest-tag">Italian</span>
+      </div>
+      <div class="rest-card r" data-d="6">
+        <div class="rest-top"><span class="rest-name">Stoked</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Shore Road, Strandhill</div>
+        <div class="rest-desc">A genuine hidden gem above the Strand Bar. Globally-inspired sharing tapas — try the Korean cauliflower wings and the haddock bao bun. Often called the best restaurant in Sligo.</div>
+        <span class="rest-tag">Tapas & Sharing</span>
+      </div>
+      <div class="rest-card r" data-d="6">
+        <div class="rest-top"><span class="rest-name">Otto</span><span class="rest-stars">★★★★★</span></div>
+        <div class="rest-loc">Sligo Town</div>
+        <div class="rest-desc">A stylish wine bar and pizzeria with a wood-fired Valoriani oven at its heart. 48-hour proofed Neapolitan pizza, excellent small plates, and a beautifully curated wine list.</div>
+        <span class="rest-tag">Pizza & Wine Bar</span>
+      </div>
+      <div class="rest-card r" data-d="6">
+        <div class="rest-top"><span class="rest-name">Davis' Restaurant & Yeats Tavern</span><span class="rest-stars">★★★★☆</span></div>
+        <div class="rest-loc">Drumcliffe, just outside Sligo Town</div>
+        <div class="rest-desc">Family-run for over 35 years. Classic Irish cooking — slow-cooked beef, fresh Atlantic fish, and excellent Sunday roasts.</div>
+        <span class="rest-tag">Traditional Irish</span>
+      </div>
+      <div class="rest-card r"><div class="rest-top"><span class="rest-name">The Driftwood</span><span class="rest-stars">★★★★☆</span></div><div class="rest-loc">Rosses Point</div><div class="rest-desc">Sea views over Sligo Bay with a relaxed, family-friendly setup. Wonderful spot for a sunset dinner.</div><span class="rest-tag">Seaside Dining</span></div>
+      <div class="rest-card r"><div class="rest-top"><span class="rest-name">Hargadons Pub</span><span class="rest-stars">★★★★☆</span></div><div class="rest-loc">O'Connell Street, Sligo Town</div><div class="rest-desc">A historic Victorian pub serving hearty, proper pub food in beautifully preserved surroundings.</div><span class="rest-tag">Traditional Pub</span></div>
+      <div class="rest-card r"><div class="rest-top"><span class="rest-name">Lyons Cafe</span><span class="rest-stars">★★★★☆</span></div><div class="rest-loc">Sligo Town</div><div class="rest-desc">A Sligo classic for coffee, cake, and lunch. Lovely rooftop terrace seating in good weather.</div><span class="rest-tag">Café & Lunch</span></div>
+      <div class="rest-card r"><div class="rest-top"><span class="rest-name">Rugantino</span><span class="rest-stars">★★★★★</span></div><div class="rest-loc">Sligo Town</div><div class="rest-desc">The newest favourite in town — small, intimate, and quickly becoming a local go-to for excellent Italian food.</div><span class="rest-tag">Italian</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOPPING -->
+<section class="section s-coral" id="shop">
+  <div class="container">
+    <div class="r">
+      <div class="sec-eyebrow">🛒 Shops & Supermarkets</div>
+      <h2 class="sec-h2">Stock the kitchen<br>like a local</h2>
+      <p class="sec-body">Sligo town has every major supermarket within a few minutes' drive. Here's where locals actually go for specific things.</p>
+    </div>
+    <div class="shop-table r">
+      <div class="shop-row head">
+        <div class="shop-cell">Supermarket</div>
+        <div class="shop-cell">Location</div>
+        <div class="shop-cell">Best For</div>
+      </div>
+      <div class="shop-row"><div class="shop-cell shop-name">Tesco</div><div class="shop-cell shop-loc">O'Connell Street, Town Centre</div><div class="shop-cell shop-best">Biggest range overall — <strong>fresh fish counter</strong>, click & collect, latest opening hours (until 10pm).</div></div>
+      <div class="shop-row"><div class="shop-cell shop-name">Dunnes Stores</div><div class="shop-cell shop-loc">Cranmore Road</div><div class="shop-cell shop-best"><strong>Fresh meat & fish counter</strong>, plus a solid bakery section.</div></div>
+      <div class="shop-row"><div class="shop-cell shop-name">Lidl</div><div class="shop-cell shop-loc">Finisklin Road / Cranmore Rd</div><div class="shop-cell shop-best"><strong>Best value</strong> for everyday groceries. Open latest of all (8am–10pm).</div></div>
+      <div class="shop-row"><div class="shop-cell shop-name">Aldi</div><div class="shop-cell shop-loc">Cranmore Road</div><div class="shop-cell shop-best">Great for <strong>wine & specials</strong> — their weekly "Specialbuys" are worth a browse.</div></div>
+      <div class="shop-row"><div class="shop-cell shop-name">Kate's Kitchen</div><div class="shop-cell shop-loc">Castle Street, Town Centre</div><div class="shop-cell shop-best">A Sligo institution — <strong>artisan deli goods</strong>, local cheese, and great for a proper picnic hamper.</div></div>
+      <div class="shop-row"><div class="shop-cell shop-name">Sligo Farmers Market</div><div class="shop-cell shop-loc">Town Centre · Saturdays only</div><div class="shop-cell shop-best">The best spot for <strong>local produce, fresh bread and artisan goods</strong> — Saturday mornings only.</div></div>
+    </div>
+    <p style="margin-top:2rem;font-size:.85rem;color:rgba(255,255,255,.85);max-width:520px;line-height:1.7;font-weight:600" class="r">💡 Local tip: for the freshest fish, ask at the counter early in the day, or visit on Fridays when deliveries tend to arrive.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section s-paper" id="contact">
+  <div class="container">
+    <div class="r">
+      <div class="sec-eyebrow">📞 Get in Touch</div>
+      <h2 class="sec-h2">Have a question?</h2>
+      <p class="sec-body">For anything urgent during your stay, feel free to ring or send a message. For everything else, this guide has you covered — from WiFi to waterfalls!</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card r" data-d="1"><span class="c-glyph">📱</span><div class="c-lbl">Primary</div><a href="tel:+353851513135" class="c-val">+353 085 151 3135</a></div>
+      <div class="c-card r" data-d="2"><span class="c-glyph">☎️</span><div class="c-lbl">Secondary</div><a href="tel:+34653950310" class="c-val">+34 653 950 310</a></div>
+      <div class="c-card r" data-d="3"><span class="c-glyph">📸</span><div class="c-lbl">Instagram</div><a href="https://www.instagram.com/thesligoretreat/" target="_blank" class="c-val">@thesligoretreat</a></div>
+      <div class="c-card r" data-d="4"><span class="c-glyph">🎵</span><div class="c-lbl">TikTok</div><a href="https://www.tiktok.com/@thesligoretreat" target="_blank" class="c-val">@thesligoretreat</a></div>
+    </div>
+    <div style="margin-top:3rem" class="r">
+      <div class="sec-eyebrow">🌍 Other Languages</div>
+      <p style="font-size:.86rem;color:var(--mist);margin-bottom:1rem">This guide is available in:</p>
+      <div class="lang-pills">
+        <a href="https://docs.google.com/document/d/1NSf2-adAR0unpbHWsAfCBWyroJA7uBAhtmJWuxmKxoM/edit" target="_blank" class="lang-pill">🇪🇸 Español</a>
+        <a href="https://docs.google.com/document/d/1ORws0kV1GsQacg87iMrQInDq4DPQApiVWY4EbeC-bNM/edit" target="_blank" class="lang-pill">🇫🇷 Français</a>
+        <a href="https://docs.google.com/document/d/160jPI0Wmlh4jnQz1s-9eoRduKutVpa6EEIlhRaksb6E/edit" target="_blank" class="lang-pill">🇩🇪 Deutsch</a>
+        <a href="https://docs.google.com/document/d/1GsU-tmiPpq5GLG87Vf8ZHVwyqsDR8nvBE-Xs8X7UbJQ/edit" target="_blank" class="lang-pill">🇳🇱 Nederlands</a>
+        <a href="https://docs.google.com/document/d/10aHWBkh5jOv2yZ8StFmkvMohxQSLDkjXAAAvub6Sn7A/edit" target="_blank" class="lang-pill">🇮🇹 Italiano</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="social-strip">
+  <div class="r">
+    <h2 class="ss-h2">Show us your Sligo! 📸</h2>
+    <p class="ss-body">Tag your best shots — sunsets, summits, sandy toes. We love seeing your photos!</p>
+    <div class="ss-btns">
+      <a href="https://www.instagram.com/thesligoretreat/" target="_blank" class="ss-btn">Instagram</a>
+      <a href="https://www.tiktok.com/@thesligoretreat" target="_blank" class="ss-btn">TikTok</a>
+    </div>
+    <p class="ss-handle">@thesligoretreat</p>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="foot-address">
+    <span class="foot-wordmark">The Sligo Retreat</span>
+    <div class="foot-addr-line">92 Caltragh Heights</div>
+    <div class="foot-addr-line">Sligo · County Sligo · Ireland 🇮🇪</div>
+    <div class="foot-phones">
+      <a href="tel:+353851513135" class="foot-phone">+353 085 151 3135</a>
+      <a href="tel:+34653950310" class="foot-phone">+34 653 950 310</a>
+    </div>
+    <a href="https://es.airbnb.com/rooms/898503441842034665" target="_blank" class="foot-airbnb">
+      <span class="airbnb-icon">❤️</span>
+      <div><span class="airbnb-pre">Book on</span><span class="airbnb-name">Airbnb</span></div>
+    </a>
+  </div>
+  <div class="sponsors-wrap">
+    <p class="sp-label">Our Partners & Sponsors</p>
+    <div class="sp-grid">
+      <div class="sp-card"><span class="sp-glyph">🌊</span><div class="sp-name">Wild Atlantic Way</div><div class="sp-tag">Ireland's epic coastal route</div></div>
+      <div class="sp-card"><span class="sp-glyph">🏄</span><div class="sp-name">Strandhill Surf Co.</div><div class="sp-tag">Surf lessons & board hire</div></div>
+      <div class="sp-card"><span class="sp-glyph">☘️</span><div class="sp-name">Fáilte Ireland</div><div class="sp-tag">National tourism authority</div></div>
+      <div class="sp-card"><span class="sp-glyph">🍺</span><div class="sp-name">The Sligo Tap Room</div><div class="sp-tag">Local craft beers & great craic</div></div>
+      <div class="sp-card"><span class="sp-glyph">🥾</span><div class="sp-name">Benbulben Adventures</div><div class="sp-tag">Guided hikes & outdoor gear</div></div>
+      <div class="sp-card"><span class="sp-glyph">🍀</span><div class="sp-name">Yeats Country Eats</div><div class="sp-tag">Best food in the West of Ireland</div></div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="fb-logo">The Sligo Retreat</span>
+    <div class="fb-links">
+      <a href="#house">The House</a><a href="#access">Getting In</a><a href="#explore">Explore</a>
+      <a href="#dine">Dining</a><a href="#shop">Shopping</a><a href="#contact">Contact</a>
+    </div>
+    <div class="fb-copy">© 2026 Julio Cantón García · All rights reserved</div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+document.getElementById('ham').onclick=()=>document.getElementById('mob').classList.add('open');
+document.getElementById('mob-close').onclick=closeMob;
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r,.r-l,.r-r').forEach(el=>io.observe(el));
+
+function cp(txt,id){navigator.clipboard.writeText(txt).then(()=>{const el=document.getElementById(id);if(el){el.textContent=' ✓';setTimeout(()=>el.textContent='',2000)}})}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}});
+});
+</script>
+</body>
+</html>
